@@ -1,0 +1,22 @@
+# Node / Angular
+client/node_modules/
+client/dist/
+client/.angular/
+
+# .NET
+server/bin/
+server/obj/
+server.Tests/bin/
+server.Tests/obj/
+
+# Local data
+server/App_Data/*.db
+server.Tests/TestData/
+
+# IDE
+.vs/
+.vscode/*.log
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,21 @@
+<div class="shell">
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Full-Stack Example</p>
+      <h1>{{ title }}</h1>
+    </div>
+
+    <nav>
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+      <a routerLink="/new-task" routerLinkActive="active">New Task</a>
+    </nav>
+  </header>
+
+  <section class="tag-row">
+    <span *ngFor="let tag of featureTags">{{ tag }}</span>
+  </section>
+
+  <main>
+    <router-outlet></router-outlet>
+  </main>
+</div>

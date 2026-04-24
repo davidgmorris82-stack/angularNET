@@ -1,0 +1,83 @@
+<section class="form-page">
+  <header>
+    <p class="eyebrow">Template-Driven Form</p>
+    <h1>{{ isEditing ? 'Edit Task' : 'Create A Task' }}</h1>
+    <p class="lede">
+      This route uses Angular forms, two-way data binding with <code>ngModel</code>, validation, DI, and the shared API service.
+    </p>
+  </header>
+
+  <p class="save-message">{{ saveMessage }}</p>
+
+  <form #taskForm="ngForm" (ngSubmit)="submit(taskForm)" novalidate>
+    <label>
+      <span>Task title</span>
+      <input
+        type="text"
+        name="title"
+        [(ngModel)]="formModel.title"
+        required
+        minlength="4"
+        #titleModel="ngModel"
+      />
+      <small *ngIf="titleModel.invalid && titleModel.touched">Title must be at least 4 characters.</small>
+    </label>
+
+    <label>
+      <span>Owner</span>
+      <input
+        type="text"
+        name="owner"
+        [(ngModel)]="formModel.owner"
+        required
+        #ownerModel="ngModel"
+      />
+      <small *ngIf="ownerModel.invalid && ownerModel.touched">Owner is required.</small>
+    </label>
+
+    <div class="form-grid">
+      <label>
+        <span>Priority</span>
+        <select name="priority" [(ngModel)]="formModel.priority">
+          <option *ngFor="let priority of priorities" [ngValue]="priority">{{ priority }}</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Due date</span>
+        <input type="date" name="dueDateUtc" [(ngModel)]="formModel.dueDateUtc" required />
+      </label>
+    </div>
+
+    <label class="checkbox-toggle" *ngIf="isEditing">
+      <input type="checkbox" name="completed" [(ngModel)]="formModel.completed" />
+      <span>Mark as completed</span>
+    </label>
+
+    <label>
+      <span>Notes</span>
+      <textarea
+        name="notes"
+        [(ngModel)]="formModel.notes"
+        rows="5"
+        placeholder="Add background, blockers, or implementation notes"></textarea>
+    </label>
+
+    <aside class="preview-card">
+      <h2>Live Preview</h2>
+      <p><strong>Title:</strong> {{ formModel.title || 'Waiting for input...' }}</p>
+      <p><strong>Owner:</strong> {{ formModel.owner || 'Unassigned' }}</p>
+      <p><strong>Priority:</strong> {{ formModel.priority }}</p>
+      <p><strong>Status:</strong> {{ formModel.completed ? 'Complete' : 'In progress' }}</p>
+      <p><strong>Due:</strong> {{ formModel.dueDateUtc }}</p>
+      <p><strong>Notes:</strong> {{ formModel.notes || 'No notes yet.' }}</p>
+    </aside>
+
+    <div class="actions">
+      <button type="submit" [disabled]="taskForm.invalid || isSaving">
+        {{ isSaving ? 'Saving...' : (isEditing ? 'Update task' : 'Save task') }}
+      </button>
+      <a routerLink="/">Back to dashboard</a>
+    </div>
+  </form>
+</section>

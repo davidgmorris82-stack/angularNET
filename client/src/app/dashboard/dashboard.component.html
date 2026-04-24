@@ -1,0 +1,111 @@
+<section class="dashboard" *ngIf="viewModel$ | async as vm">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Angular + ASP.NET Core</p>
+      <h1>Operations Task Board</h1>
+      <p class="lede">
+        This screen demonstrates routing, HTML templates, CSS styling, TypeScript logic, DI, API services,
+        RxJS observables, change detection, data binding, and custom directives.
+      </p>
+    </div>
+
+    <div class="hero-card">
+      <p class="hero-label">Change detection demo</p>
+      <strong>{{ vm.currentTime }}</strong>
+      <span>Updated every second through an observable bound with the async pipe.</span>
+    </div>
+  </header>
+
+  <section class="summary-grid">
+    <article class="summary-card accent-sand">
+      <span>Total</span>
+      <strong>{{ vm.summary.total }}</strong>
+    </article>
+    <article class="summary-card accent-sage">
+      <span>Completed</span>
+      <strong>{{ vm.summary.completed }}</strong>
+    </article>
+    <article class="summary-card accent-sky">
+      <span>Open</span>
+      <strong>{{ vm.summary.open }}</strong>
+    </article>
+    <article class="summary-card accent-coral">
+      <span>High Priority</span>
+      <strong>{{ vm.summary.highPriority }}</strong>
+    </article>
+  </section>
+
+  <section class="toolbar">
+    <label>
+      <span>Search</span>
+      <input
+        #searchBox
+        type="text"
+        [value]="vm.filters.searchTerm"
+        (input)="updateSearch(searchBox.value)"
+        placeholder="Filter by title, owner, or notes"
+      />
+    </label>
+
+    <label>
+      <span>Priority</span>
+      <select
+        [ngModel]="vm.filters.priorityFilter"
+        (ngModelChange)="updatePriority($event)"
+        name="priorityFilter">
+        <option *ngFor="let priority of priorities" [ngValue]="priority">{{ priority }}</option>
+      </select>
+    </label>
+
+    <label class="checkbox-row">
+      <input
+        type="checkbox"
+        [ngModel]="vm.filters.showCompleted"
+        (ngModelChange)="updateCompletedFilter($event)"
+        name="showCompleted"
+      />
+      <span>Include completed work</span>
+    </label>
+  </section>
+
+  <p class="status-banner">{{ statusMessage }}</p>
+
+  <section class="task-list" *ngIf="vm.filteredTasks.length; else emptyState">
+    <article
+      class="task-card"
+      *ngFor="let task of vm.filteredTasks; trackBy: trackByTaskId"
+      [class.is-complete]="task.completed">
+      <div class="task-header">
+        <div>
+          <h2>{{ task.title }}</h2>
+          <p>{{ task.owner }} · Due {{ task.dueDateUtc | date:'mediumDate' }}</p>
+        </div>
+
+        <span class="priority-pill" [appPriorityTone]="task.priority">{{ task.priority }}</span>
+      </div>
+
+      <p class="task-notes">{{ task.notes }}</p>
+
+      <div class="task-footer">
+        <span [class.ready]="task.completed">
+          {{ task.completed ? 'Complete' : 'In progress' }}
+        </span>
+
+        <div class="task-actions">
+          <button type="button" class="ghost-button" (click)="editTask(task.id)">Edit</button>
+          <button type="button" (click)="toggleTask(task.id)">
+            {{ task.completed ? 'Reopen' : 'Complete task' }}
+          </button>
+          <button type="button" class="danger-button" (click)="deleteTask(task.id, task.title)">Delete</button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <ng-template #emptyState>
+    <section class="empty-state">
+      <h2>No tasks match the current filters.</h2>
+      <p>Adjust the search or create a new item from the routed form.</p>
+    </section>
+  </ng-template>
+</section>
